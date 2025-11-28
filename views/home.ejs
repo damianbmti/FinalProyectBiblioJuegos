@@ -20,6 +20,7 @@
       Ver mi Biblioteca
     </a>
     
+    <% if (rol === 'administrador') { %>
     <a class_exists_in_source="btn btn-secondary btn-lg mt-3" href="/agregarJuego" role="button" 
        style="background-color: var(--steam-medium-blue); border-color: var(--steam-dark-blue); color: var(--steam-text-gray)">
       ➕ Agregar un Juego Nuevo
@@ -29,6 +30,7 @@
        style="background-color: var(--steam-medium-blue); border-color: var(--steam-dark-blue); color: var(--steam-text-gray)">
       🖥️ Gestionar Plataformas
     </a>
+    <% } %>
 
   </div>
 </div>

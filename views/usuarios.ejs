@@ -1,0 +1,43 @@
+<%- include("templates/encabezado.ejs", { titulo: "Usuarios registrados" }) %>
+
+<h3 class="mb-3">Usuarios registrados</h3>
+
+<table class="table table-dark table-striped table-hover">
+  <thead class="table-dark"> <tr>
+      <th>Email</th>
+      <th>Rol</th>
+      <th>Foto</th>
+      <th>Acciones</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% usuarios.forEach(u => { %>
+    <tr>
+      <td><%= u.email %></td>
+      <td><%= u.rol %></td>
+      <td>
+        <% if (u.foto) { %>
+          <img src="/uploads/<%= u.foto %>" style="max-width:80px; max-height:80px;" />
+        <% } else { %>
+          -
+        <% } %>
+      </td>
+      <td style="min-width:220px;">
+        <form action="/usuarios/rol/<%= u._id %>" method="POST" class="d-inline me-2">
+          <div class="input-group input-group-sm">
+            <select name="rol" class="form-select">
+              <option value="normal" <%= (u.rol === 'normal') ? 'selected' : '' %>>normal</option>
+              <option value="administrador" <%= (u.rol === 'administrador') ? 'selected' : '' %>>administrador</option>
+            </select>
+            <button class="btn btn-outline-secondary" type="submit">Guardar</button>
+          </div>
+        </form>
+
+        <a href="/usuarios/borrar/<%= u._id %>" class="btn btn-danger btn-sm">Borrar</a>
+      </td>
+    </tr>
+    <% }) %>
+  </tbody>
+</table>
+
+<%- include("templates/pie.ejs") %>

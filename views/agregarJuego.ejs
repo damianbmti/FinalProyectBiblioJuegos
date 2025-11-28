@@ -1,6 +1,6 @@
 <%- include("templates/encabezado.ejs", { titulo: "Agregar Nuevo Juego" }) %>
 
-<form action="/agregarJuego" id="formulario" method="POST">
+<form action="/agregarJuego" id="formulario" method="POST" enctype="multipart/form-data">
 
 	<label>Título</label>
 	<input class="form-control mb-3" type="text" name="titulo" id="titulo" placeholder="Título del juego" required>
@@ -18,6 +18,11 @@
 	    <option value="<%= plat._id %>"><%= plat.nombre %></option>
 	  <% }) %>
 	</select>
+
+		<div class="mb-3">
+			<label for="foto" class="form-label">Imagen del juego (opcional)</label>
+			<input type="file" class="form-control" id="foto" name="foto" accept="image/*">
+		</div>
 
 	<button type="submit" class="btn btn-primary">Guardar Juego</button>
 </form>

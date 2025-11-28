@@ -1,5 +1,5 @@
 <%- include("templates/encabezado.ejs", { titulo: "Editar Juego" }) %>
-	<form action="/editarJuego" id="formulario" method="POST">
+	<form action="/editarJuego" id="formulario" method="POST" enctype="multipart/form-data">
 
 		<input type="hidden" name="id" id="id" value = "<%= juegoBD._id %>">
 
@@ -24,6 +24,23 @@
 		    </option>
 		  <% }) %>
 		</select>
+
+			<% if (juegoBD.foto) { %>
+				<div class="mb-3">
+					<label class="form-label">Imagen actual</label>
+					<br>
+					<img src="/uploads/<%= juegoBD.foto %>" alt="Imagen" style="max-width:150px; max-height:150px;" />
+				</div>
+				<div class="form-check mb-3">
+					<input class="form-check-input" type="checkbox" id="borrarFoto" name="borrarFoto">
+					<label class="form-check-label" for="borrarFoto">Borrar imagen actual</label>
+				</div>
+			<% } %>
+
+			<div class="mb-3">
+				<label for="foto" class="form-label">Subir nueva imagen (opcional)</label>
+				<input type="file" class="form-control" id="foto" name="foto" accept="image/*">
+			</div>
 
 		<button type="submit" class="btn btn-primary">Actualizar datos</button>
 	</form>

@@ -125,3 +125,12 @@ export const borrarUsuario = async (id) => {
     throw error;
   }
 };
+
+export const listarUsuarios = async () => {
+  try {
+    return await Usuario.find().lean();
+  } catch (error) {
+    console.error('Error listando usuarios:', error.message);
+    throw error;
+  }
+};

@@ -26,15 +26,23 @@
           <li class="nav-item">
             <a class="nav-link active" aria-current="page" href="/mostrarJuegos">Mostrar Juegos</a>
           </li>
-          <li class="nav-item">
-            <a class="nav-link" href="/agregarJuego">Agregar Juego</a>
-          </li>
+          <% if (locals.rol === 'administrador') { %>
+            <li class="nav-item">
+              <a class="nav-link" href="/agregarJuego">Agregar Juego</a>
+            </li>
+          <% } %>
         <% } %>
 
         
-         <% if (locals.rol === 'administrador') { %>
+        <% if (locals.rol === 'administrador') { %>
           <li class="nav-item">
             <a class="nav-link" href="/plataformas">Gestionar Plataformas</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/noDisponibles">No disponibles</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/usuarios">Usuarios</a>
           </li>
         <% } %>
         

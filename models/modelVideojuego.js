@@ -25,6 +25,15 @@ const videojuegoSchema = new mongoose.Schema({
 		ref: "Plataforma", 
 		required: true
 	}
+,
+	foto: {
+		type: String,
+		default: null
+	},
+	disponible: {
+		type: Boolean,
+		default: true
+	}
 });
 
 export default mongoose.model("Videojuego", videojuegoSchema);
